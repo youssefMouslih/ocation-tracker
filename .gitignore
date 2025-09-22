@@ -1,0 +1,9 @@
+.DS_Store
+location-tracker-backup-*.tar.gz
+/location-tracker/backend-node/node_modules/
+/location-tracker/frontend/node_modules/
+/location-tracker/backend-node/uploads/
+/location-tracker/frontend/build/
+/location-tracker/backend/.env
+/location-tracker/frontend/.env
+/location-tracker/backend-node/location_tracker.json

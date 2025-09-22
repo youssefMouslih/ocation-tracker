@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: location-tracker-backend
+    runtime: node
+    rootDir: backend-node
+    plan: free
+    buildCommand: npm install
+    startCommand: node server.js
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: JSON_PATH
+        value: ./location_tracker.json
+
+  - type: web
+    name: location-tracker-frontend
+    runtime: static
+    rootDir: frontend
+    plan: free
+    buildCommand: npm install && npm run build
+    publishPath: build
+    autoDeploy: true
+    envVars:
+      - key: REACT_APP_API_URL
+        fromService:
+          type: web
+          name: location-tracker-backend
+          property: url
